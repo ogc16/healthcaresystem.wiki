@@ -1,4 +1,4 @@
-# Getting Started
+
 
 This guide walks through setting up CarePulse for local development, connecting
 it to Appwrite, and verifying that your environment is correctly configured.
