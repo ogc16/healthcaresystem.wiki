@@ -5,16 +5,16 @@ boundaries, and architectural decisions.
 
 ## Contents
 
-- #system-overview
-- #architectural-principles
-- #directory-layout
-- #request-flow-patient-action
-- #request-flow-admin-sign-in
-- #data-access-layer
-- #server-actions
-- #sessions
-- #error-reporting
-- #testing-strategy
+- system-overview
+- architectural-principles
+- directory-layout
+- request-flow-patient-action
+- request-flow-admin-sign-in
+- data-access-layer
+- server-actions
+- sessions
+- error-reporting
+- testing-strategy
 
 ---
 
