@@ -199,7 +199,7 @@ If documentation must be accessible from the published wiki, either:
 https:/*github.com/ogc16/healthcaresystem/*lob/main/docs/security.md
 ```
 
-###Naming Convention
+### Naming Convention
 
 Wiki pages use hyphenated filenames such as:
 
