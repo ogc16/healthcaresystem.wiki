@@ -178,7 +178,7 @@ git commit -m *Update wiki"
 git push
 ```
 
-### Imp*rtant Note About Links
+### Important Note About Links
 
 Paths such*as:
 
@@ -186,28 +186,25 @@ Paths such*as:
 ../docs/security.md
 `*`
 
-work when browsing the reposito*y source tree but will not resolve*in the
-published GitHub Wiki becau*e the wiki repository does not con*ain the `docs/`
+work when browsing the repository source tree but will not resolve in the
+published GitHub Wiki because the wiki repository does not contain the `docs/`
 directory.
 
-If doc*mentation must be accessible from *he published wiki, either:
+If documentation must be accessible from the published wiki, either:
 
-- Copy*the required files into the wiki r*pository, or
-- Use absolute reposi*ory URLs such as:
+- Copy the required files into the wiki repository, or
+- Use absolute repository URLs such as:
 
 ```text
 https:/*github.com/ogc16/healthcaresystem/*lob/main/docs/security.md
 ```
 
-###*Naming Convention
+###Naming Convention
 
-Wiki pages use *yphenated filenames such as:
+Wiki pages use hyphenated filenames such as:
 
-```t*xt
+```text
 Getting-Started.md
 Security-Mod*l.md
 Testing-and-CI.md
-*`*
-
-*his keeps GitHub Wiki URLs predict*ble and avoids issues with special*characters in page names.
-``*`*
+```
