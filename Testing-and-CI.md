@@ -4,13 +4,13 @@ and continuous integration workflow.
 
 ## Contents
 
-- #continuous-integration
-- #running-checks-locally
-- #windows-eslint-caveat
-- #test-suite
-- #testing-guidelines
-- #end-to-end-testing
-- #adding-ci-checks
+- continuous-integration
+- running-checks-locally
+- windows-eslint-caveat
+- test-suite
+- testing-guidelines
+- end-to-end-testing
+- adding-ci-checks
 
 ---
 
