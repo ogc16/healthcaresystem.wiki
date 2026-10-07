@@ -1,74 +1,213 @@
 # CarePulse Wiki
 
-Welcome. This wiki is the operational guide to the CarePulse codebase — how to
-run it, how it is put together, and what is and is not safe about it.
+Welcome to the CarePulse operational handbook.
 
-It is written for someone joining the project, or picking it up after six
-months. It favours accuracy over polish: where a control is incomplete, this
-wiki says so.
+This wiki explains how the application works, how to run it locally, how it is
+structured, and what security, operational, and architectural limitations
+currently exist.
 
-## Pages
+It is written for developers joining the project, contributors reviewing
+changes, and maintainers returning after time away. Where controls are
+incomplete, assumptions exist, or known risks remain, this documentation states
+that explicitly.
 
-| Page | Read it when |
+---
+
+## Project Resources
+
+| Resource | Link |
 | --- | --- |
-| [Getting Started](Getting-Started.md) | Setting up a local environment from nothing |
-| [Architecture](Architecture.md) | You need to know how a request flows through the app |
-| [Security Model](Security-Model.md) | Before deploying, or reviewing an auth change |
-| [Testing and CI](Testing-and-CI.md) | Running the gates, adding tests, interpreting CI |
-| [Troubleshooting](Troubleshooting.md) | Something is broken and the error is unhelpful |
-| [Roadmap and Open Gaps](Roadmap.md) | You want to know what is unfinished and why |
+| Repository | https://github.com/ogc16/healthcaresystem |
+| Issues | https://github.com/ogc16/healthcaresystem/issues |
+| Wiki | https://github.com/ogc16/healthcaresystem/wiki |
 
-Reference documentation for environment variables, the admin and patient auth
-model, and upload validation lives in the repository under [`docs/`](../docs),
-and is kept closer to the code than this wiki is.
+---
 
-## Publishing this to a GitHub wiki
+## At a Glance
 
-A GitHub wiki is a **separate git repository**, so `git push` to `main` will not
-publish these pages.
+CarePulse is a patient registration and appointment scheduling system with an
+administrative dashboard.
 
-```bash
-git clone https://github.com/ogc16/healthcaresystem.wiki.git
-cp wiki/*.md <wiki-clone>/
-cd <wiki-clone> && git add . && git commit -m "Add wiki" && git push
-```
-
-One consequence: links of the form `../docs/…` resolve when you are browsing the
-**repository**, but they will 404 in the published wiki, because the `docs/`
-directory does not exist there. If that matters, either copy `docs/` into the
-wiki repo or replace those links with absolute URLs to the repository, e.g.
-`https://github.com/ogc16/healthcaresystem/blob/main/docs/security.md`.
-
-Pages are named with hyphens (`Security-Model.md`) because GitHub wiki URLs
-cannot contain underscores.
-
-## What this project is
-
-A patient registration and appointment scheduling system, with an admin
-dashboard. Built on Next.js 16 (App Router) and Appwrite.
+### Technology Stack
 
 | Layer | Technology |
 | --- | --- |
 | Framework | Next.js 16.3, React 19, TypeScript |
-| Backend | Appwrite (auth, database, storage, messaging) |
+| Backend | Appwrite (Authentication, Database, Storage, Messaging) |
 | Styling | Tailwind CSS |
 | Validation | Zod |
 | Forms | React Hook Form |
-| Tests | Vitest |
+| Testing | Vitest |
 | Monitoring | Sentry |
 
-## Status
+### Current Status
 
-Green on every push: typecheck, lint, 96 unit tests, and a production build all
-run in CI on `main`.
+| Area | Status |
+| --- | --- |
+| Local Development | ✅ Supported |
+| Automated Testing | ✅ Supported |
+| CI/CD Pipeline | ✅ Enabled |
+| Production Build | ✅ Verified in CI |
+| HIPAA Compliance | ❌ Not compliant |
+| Audit Logging | ❌ Not implemented |
+| Field-Level Encryption | ❌ Not implemented |
+| Role-Based Admin Controls | ⚠ Limited |
+| Shared Admin Passkey | ⚠ Present |
 
-**This is not a HIPAA-compliant system and must not handle real patient data
-until the items in [Roadmap and Open Gaps](Roadmap.md) are closed.** Specifically
-there is no audit log, no field-level encryption, and the admin passkey is a
-single shared secret. The [Security Model](Security-Model.md) page is explicit
-about which controls are real and which are aspirational.
+Before deploying or making security-sensitive changes, review the
+[Security Model](Security-Model.md) and
+[Roadmap and Open Gaps](Roadmap.md).
 
-Upstream is a public tutorial project (`javascript-mastery`), which explains both
-some of the code's shape and the Sentry configuration that pointed at someone
-else's project. The DSN is now environment-driven and reporting is off by
-default; see [Troubleshooting](Troubleshooting.md#sentry-reports-to-the-wrong-project).
+---
+
+## Documentation Index
+
+| Page | Purpose |
+| --- | --- |
+| [Getting Started](Getting-Started.md) | Set up a development environment and run the application locally |
+| [Architecture](Architecture.md) | Understand application structure, data flow, and integration points |
+| [Security Model](Security-Model.md) | Review authentication, authorization, trust boundaries, and security controls |
+| [Testing and CI](Testing-and-CI.md) | Run tests, understand quality gates, and interpret CI failures |
+| [Troubleshooting](Troubleshooting.md) | Diagnose common development, deployment, and configuration issues |
+| [Roadmap and Open Gaps](Roadmap.md) | Track known limitations, architectural debt, and planned improvements |
+
+---
+
+## Repository Structure
+
+```text
+app/                Next.js App Router pages, layouts, and route handlers
+components/         Shared UI components
+lib/                Application services, utilities, and integrations
+constants/          Shared constants and configuration values
+types/              TypeScript types and interfaces
+tests/              Automated tests
+public/             Static assets
+docs/               Technical reference documentation
+wiki/               Wiki source files
+```
+
+For implementation details and design rationale, see
+[Architecture](Architecture.md).
+
+---
+
+## Additional Documentation
+
+Technical reference material that is maintained closer to the codebase lives
+under the repository's `docs/` directory:
+
+https://github.com/ogc16/healthcaresystem/tree/main/docs
+
+Topics documented there include:
+
+- Environment configuration
+- Authentication configuration
+- Upload validation
+- Security implementation details
+- Operational reference material
+
+The wiki provides operational and onboarding guidance, while `docs/` serves as
+the implementation reference.
+
+---
+
+## Build and Quality Standards
+
+Every push to `main` is validated through the CI pipeline.
+
+Current quality gates include:
+
+- TypeScript type checking
+- ESLint validation
+- Automated unit tests
+- Production build verification
+
+Changes should not be merged unless all required checks pass.
+
+Contributors are expected to:
+
+1. Run tests before opening a pull request.
+2. Keep documentation aligned with code changes.
+3. Update security documentation when authentication or authorization changes.
+4. Add or update tests for changes to business logic.
+5. Document known limitations rather than hiding them.
+
+---
+
+## Security Notice
+
+### Important
+
+**CarePulse is not currently HIPAA compliant and must not be used to process,
+store, or manage real patient data.**
+
+Several controls expected in healthcare systems are either incomplete or
+unimplemented, including:
+
+- Audit logging
+- Field-level encryption
+- Fine-grained administrative authorization
+- Comprehensive compliance controls
+
+Known limitations and planned remediation work are tracked in:
+
+- [Security Model](Security-Model.md)
+- [Roadmap and Open Gaps](Roadmap.md)
+
+A successful build or passing test suite does not imply regulatory compliance.
+
+---
+
+## Publishing to GitHub Wiki
+
+GitHub Wikis are stored in a separate Git repository.
+
+Changes pushed to the main application repository do **not** automatically
+publish to the wiki.
+
+```bash
+git clone https://github.com/ogc16/healthcaresystem.wiki.git
+
+cp wiki/*.md <wiki-clone>/
+
+cd <wi*i-clone>
+
+git add .
+git commit -m *Update wiki"
+git push
+```
+
+### Imp*rtant Note About Links
+
+Paths such*as:
+
+```text
+../docs/security.md
+`*`
+
+work when browsing the reposito*y source tree but will not resolve*in the
+published GitHub Wiki becau*e the wiki repository does not con*ain the `docs/`
+directory.
+
+If doc*mentation must be accessible from *he published wiki, either:
+
+- Copy*the required files into the wiki r*pository, or
+- Use absolute reposi*ory URLs such as:
+
+```text
+https:/*github.com/ogc16/healthcaresystem/*lob/main/docs/security.md
+```
+
+###*Naming Convention
+
+Wiki pages use *yphenated filenames such as:
+
+```t*xt
+Getting-Started.md
+Security-Mod*l.md
+Testing-and-CI.md
+*`*
+
+*his keeps GitHub Wiki URLs predict*ble and avoids issues with special*characters in page names.
+``*`*
